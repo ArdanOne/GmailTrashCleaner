@@ -1,0 +1,95 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GmailTrashCleaner.ViewModels"
+        xmlns:sp="using:ScottPlot.Avalonia"
+        x:Class="GmailTrashCleaner.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/icon.ico"
+        Title="Gmail Trash Cleaner"
+        Width="1040" Height="740"
+        MinWidth="780" MinHeight="560">
+
+  <Grid Margin="14" RowDefinitions="Auto,Auto,2*,Auto,*">
+
+    <!-- Панель подключения (фиксированная высота) -->
+    <Grid Grid.Row="0" ColumnDefinitions="5*,4*,170,Auto,Auto">
+      <StackPanel Grid.Column="0" Margin="0,0,10,0" Spacing="3">
+        <TextBlock Text="Email" FontSize="12" Opacity="0.7" />
+        <TextBox Text="{Binding Email}"
+                 PlaceholderText="you@gmail.com"
+                 IsEnabled="{Binding IsIdle}" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Margin="0,0,10,0" Spacing="3">
+        <TextBlock Text="Password" FontSize="12" Opacity="0.7" />
+        <TextBox Text="{Binding Password}"
+                 PasswordChar="●"
+                 PlaceholderText="пароль приложения"
+                 IsEnabled="{Binding IsIdle}" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="2" Margin="0,0,10,0" Spacing="3">
+        <TextBlock Text="Batch size" FontSize="12" Opacity="0.7" />
+        <NumericUpDown Value="{Binding BatchSize}"
+                       Minimum="1" Maximum="10000" Increment="100"
+                       FormatString="0"
+                       IsEnabled="{Binding IsIdle}" />
+      </StackPanel>
+
+      <Button Grid.Column="3" Content="Start"
+              Command="{Binding StartCommand}"
+              VerticalAlignment="Bottom" MinWidth="96" Margin="0,0,8,0"
+              Classes="accent" />
+
+      <Button Grid.Column="4" Content="Stop"
+              Command="{Binding StopCommand}"
+              VerticalAlignment="Bottom" MinWidth="96" />
+    </Grid>
+
+    <!-- Строка статистики -->
+    <WrapPanel Grid.Row="1" Margin="0,14,0,8">
+      <StackPanel Margin="0,0,28,0" Spacing="1">
+        <TextBlock Text="Осталось в корзине" FontSize="11" Opacity="0.7" />
+        <TextBlock Text="{Binding TrashCountText}" FontSize="22" FontWeight="SemiBold" />
+      </StackPanel>
+      <StackPanel Margin="0,0,28,0" Spacing="1">
+        <TextBlock Text="Писем в All Mail" FontSize="11" Opacity="0.7" />
+        <TextBlock Text="{Binding AllMailCountText}" FontSize="22" FontWeight="SemiBold" />
+      </StackPanel>
+      <StackPanel Margin="0,0,28,0" Spacing="1">
+        <TextBlock Text="Удалено за сессию" FontSize="11" Opacity="0.7" />
+        <TextBlock Text="{Binding DeletedText}" FontSize="22" FontWeight="SemiBold" />
+      </StackPanel>
+      <StackPanel Margin="0,0,28,0" Spacing="1">
+        <TextBlock Text="Скорость" FontSize="11" Opacity="0.7" />
+        <TextBlock Text="{Binding SpeedText}" FontSize="22" FontWeight="SemiBold" />
+      </StackPanel>
+      <StackPanel Spacing="1">
+        <TextBlock Text="ETA по корзине" FontSize="11" Opacity="0.7" />
+        <TextBlock Text="{Binding EtaText}" FontSize="22" FontWeight="SemiBold" />
+      </StackPanel>
+    </WrapPanel>
+
+    <!-- График: All Mail и Trash по времени -->
+    <sp:AvaPlot Grid.Row="2" Name="Chart" />
+
+    <GridSplitter Grid.Row="3" Height="8"
+                  HorizontalAlignment="Stretch"
+                  Background="Transparent"
+                  ResizeDirection="Rows" />
+
+    <!-- Лог -->
+    <ListBox Grid.Row="4" Name="LogList"
+             ItemsSource="{Binding LogLines}"
+             FontFamily="Cascadia Mono,Consolas,Menlo,DejaVu Sans Mono,monospace"
+             FontSize="12">
+      <ListBox.Styles>
+        <Style Selector="ListBoxItem">
+          <Setter Property="Padding" Value="8,1" />
+          <Setter Property="MinHeight" Value="0" />
+        </Style>
+      </ListBox.Styles>
+    </ListBox>
+
+  </Grid>
+</Window>
