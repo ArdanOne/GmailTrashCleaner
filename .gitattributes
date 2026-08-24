@@ -1,0 +1,13 @@
+# Normalize line endings
+* text=auto
+
+*.cs text diff=csharp
+*.axaml text
+*.csproj text
+*.sln text
+*.md text
+*.yml text
+
+# Binary assets
+*.ico binary
+*.png binary

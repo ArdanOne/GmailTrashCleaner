@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GmailTrashCleaner/GmailTrashCleaner.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GmailTrashCleaner.Tests/GmailTrashCleaner.Tests.csproj" />
+  </Folder>
+</Solution>
