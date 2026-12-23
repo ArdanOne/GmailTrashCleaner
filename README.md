@@ -5,7 +5,7 @@
 <h1 align="center">Gmail Trash Cleaner</h1>
 
 <p align="center">
-  <a href="https://github.com/idev-oss/GmailTrashCleaner/actions/workflows/ci.yml"><img src="https://github.com/idev-oss/GmailTrashCleaner/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/ArdanOne/GmailTrashCleaner/actions/workflows/ci.yml"><img src="https://github.com/ArdanOne/GmailTrashCleaner/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10" />
   <img src="https://img.shields.io/badge/Avalonia-12-8B44AC" alt="Avalonia 12" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license" /></a>

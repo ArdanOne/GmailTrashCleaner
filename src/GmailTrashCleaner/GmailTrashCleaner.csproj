@@ -10,7 +10,7 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
     <Version>1.0.0</Version>
-    <Authors>idev-oss</Authors>
+    <Authors>ArdanOne</Authors>
     <Product>Gmail Trash Cleaner</Product>
     <Description>Continuously empties the Gmail Trash folder over IMAP, batch by batch.</Description>
   </PropertyGroup>
